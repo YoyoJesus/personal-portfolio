@@ -176,24 +176,27 @@
         </div>
 
         {#if project.collaborators?.length}
-          <div class="project-team" aria-label="Collaborators">
-            {#each project.collaborators as collaborator (collaborator.name)}
-              {#if collaborator.profileLink}
-                <a
-                  href={collaborator.profileLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${collaborator.name}'s profile`}
-                  title={collaborator.name}
-                >
-                  <img src={collaborator.image} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                </a>
-              {:else}
-                <span title={collaborator.name} aria-label={collaborator.name}>
-                  <img src={collaborator.image} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                </span>
-              {/if}
-            {/each}
+          <div class="project-team">
+            <span class="project-team-label" aria-hidden="true">Collaborators</span>
+            <div class="project-team-avatars" aria-label="Collaborators">
+              {#each project.collaborators as collaborator (collaborator.name)}
+                {#if collaborator.profileLink}
+                  <a
+                    href={collaborator.profileLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${collaborator.name}'s profile`}
+                    title={collaborator.name}
+                  >
+                    <img src={collaborator.image} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                  </a>
+                {:else}
+                  <span title={collaborator.name} aria-label={collaborator.name}>
+                    <img src={collaborator.image} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                  </span>
+                {/if}
+              {/each}
+            </div>
           </div>
         {/if}
       </div>
@@ -589,10 +592,20 @@
     display: flex;
     justify-self: end;
     align-items: center;
+    gap: 0.6rem;
+  }
+  .project-team-label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .project-team-avatars {
+    display: flex;
     padding-left: 0.3rem;
   }
-  .project-team a,
-  .project-team span {
+  .project-team-avatars a,
+  .project-team-avatars span {
     display: block;
     width: 2.5rem;
     height: 2.5rem;
@@ -600,17 +613,17 @@
     border: 2px solid var(--color-surface);
     border-radius: 50%;
   }
-  .project-team img {
+  .project-team-avatars img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
   }
-  .project-team a:hover {
+  .project-team-avatars a:hover {
     outline: 2px solid var(--color-accent);
   }
   .project-links a:focus-visible,
-  .project-team a:focus-visible {
+  .project-team-avatars a:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
