@@ -1243,6 +1243,12 @@ export const SITE_CONTENT: SiteContent = {
           image: "/history/current-offclock.webp",
         },
         {
+          title: "Magic decks",
+          caption:
+            "Added in November with my Commander decks from Archidekt. In December the first deck widened to a full row, like the featured project.",
+          image: "/history/current-decks.webp",
+        },
+        {
           title: "Workspace",
           caption: "The desk photo now shares the screen with its hardware list.",
           image: "/history/current-workspace.webp",
