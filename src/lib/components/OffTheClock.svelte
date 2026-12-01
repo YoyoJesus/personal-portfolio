@@ -339,9 +339,9 @@
     </div>
     {#if decks.length}
       <ul class="deck-list">
-        {#each decks as deck}
+        {#each decks as deck, i}
           {@const layout = deckLayout(deck)}
-          <li class="deck">
+          <li class={["deck", (i === 0 || (decks.length % 2 === 0 && i === decks.length - 1)) && "featured"]}>
             <div class="deck-heading">
               <a href={deck.link} target="_blank" rel="noopener noreferrer" class="deck-name">{deck.name}</a>
               <span class="deck-meta">
@@ -439,5 +439,5 @@
   :global(#not-coding .group img) { transition: transform 400ms var(--ease-out-expo); }
   :global(#not-coding .group:hover img) { transform: translateY(-3px); }
   @media (min-width: 640px) { .deck-cards { max-width: calc((34rem + 0.75rem) * var(--cols) / 4 - 0.75rem); } .film-shelf, .album-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); } .top-four-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } .favorite-shelf { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
-  @media (min-width: 1100px) { .media-journal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-cards { max-width: none; } .games-journal { border-left: 1px solid var(--color-edge); padding-left: 2rem; } }
+  @media (min-width: 1100px) { .media-journal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-cards { max-width: none; } .deck.featured { grid-column: 1 / -1; } .featured .deck-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; } .featured .lead { grid-column: span 1; grid-row: span 1; } .games-journal { border-left: 1px solid var(--color-edge); padding-left: 2rem; } }
 </style>
