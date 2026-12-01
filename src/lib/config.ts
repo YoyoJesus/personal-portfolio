@@ -32,7 +32,7 @@ export const SITE_CONFIG: SiteConfig = {
     xbox: "Yoyojesus",
     github: "yoyojesus",
     archidekt: "Yoyojesus",
-    commanderDecks: [5327114, 5604961],
+    commanderDecks: [5327114, 5604961, 5644952],
   },
 };
 
