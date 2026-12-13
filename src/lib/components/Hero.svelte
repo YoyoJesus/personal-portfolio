@@ -6,7 +6,7 @@
   import ContactForm from "./ContactForm.svelte";
   let contactOpen = $state(false);
 
-  let { name, summary, resume, blog, hackerHero }: HeroProps & { hackerHero: HackerHeroProps } = $props();
+  let { name, summary, resume, blog, speach, hackerHero }: HeroProps & { hackerHero: HackerHeroProps } = $props();
 
   const summaryLines = $derived((hacker.on ? hackerHero.summary : summary).split(/(?<=[.!?])\s+/));
   const displayName = $derived(hacker.on ? HACKER_ALIAS : name);
@@ -55,6 +55,7 @@
           <span aria-hidden="true">→</span>
         </button>
         <a class="btn btn-ghost" href={resume} target="_blank" rel="noopener">View my Resume</a>
+        <a class="btn btn-ghost" href={speach} target="_blank" rel="noopener">See my Talks</a>
         <a class="btn btn-ghost" href={blog} target="_blank" rel="noopener">Read my Blog</a>
       </div>
     </div>

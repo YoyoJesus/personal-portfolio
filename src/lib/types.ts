@@ -66,6 +66,7 @@ export interface HeroProps {
   email: string;
   resume: string;
   blog: string;
+  speach: string;
 }
 
 /** Hero copy shown while hacker mode is on. */

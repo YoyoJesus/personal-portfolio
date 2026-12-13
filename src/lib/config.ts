@@ -45,6 +45,7 @@ export const SITE_CONTENT: SiteContent = {
     email: "austinsternberg45@gmail.com",
     resume: "https://resume.asternberg.xyz",
     blog: "https://blog.yoyojesus.xyz",
+    speach: "https://speach.asternberg.xyz",
   },
   hackerHero: {
     specialty: "CTF Competitor & Security Enthusiast",
