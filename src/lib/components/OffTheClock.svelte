@@ -1,7 +1,7 @@
 <script lang="ts">
   import LinkIcon from "$lib/icons/LinkIcon.svelte";
   import IconLetterboxd from "~icons/simple-icons/letterboxd";
-  import IconLastfm from "~icons/simple-icons/lastdotfm";
+  import IconSpotify from "~icons/simple-icons/spotify";
   import IconSteam from "~icons/simple-icons/steam";
   import IconXbox from "~icons/simple-icons/xbox";
   import IconHeart from "~icons/ph/heart-fill";
@@ -15,7 +15,7 @@
   import { fade } from "svelte/transition";
   import Section from "./Section.svelte";
   import type { FavoriteFilm, Film } from "$lib/server/letterboxd";
-  import type { Listening } from "$lib/server/lastfm";
+  import type { Listening } from "$lib/server/spotify";
   import type { Game, Gaming } from "$lib/server/steam";
   import type { CommanderDeck } from "$lib/server/archidekt";
   import type { FavoriteGame } from "$lib/types";
@@ -26,7 +26,6 @@
     favoriteFilms: FavoriteFilm[];
     listening: Listening;
     letterboxdUser: string;
-    lastfmUser: string;
     gaming: Gaming;
     steamId: string;
     xboxGames: Game[];
@@ -36,7 +35,7 @@
     archidektUser: string;
   }
 
-  let { films, favoriteFilms, listening, letterboxdUser, lastfmUser, gaming, steamId, xboxGames, xboxGamertag, favoriteGames, decks, archidektUser }: Props = $props();
+  let { films, favoriteFilms, listening, letterboxdUser, gaming, steamId, xboxGames, xboxGamertag, favoriteGames, decks, archidektUser }: Props = $props();
 
   const watchedOn = (d: string) =>
     new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -311,8 +310,8 @@
   <div class="activity-section music-journal">
     <p class="media-label">Music</p>
     <div class="activity-heading">
-      <h3 class="activity-title"><IconLastfm class="size-6 text-accent" /> Listening <span>lately</span></h3>
-      <a href={`https://www.last.fm/user/${lastfmUser}`} target="_blank" rel="noopener noreferrer" class="text-sm text-neutral hover:text-primary">Last.fm <span aria-hidden="true"><LinkIcon /></span></a>
+      <h3 class="activity-title"><IconSpotify class="size-6 text-accent" /> Listening <span>lately</span></h3>
+      {#if listening.profile}<a href={listening.profile} target="_blank" rel="noopener noreferrer" class="text-sm text-neutral hover:text-primary">Spotify <span aria-hidden="true"><LinkIcon /></span></a>{/if}
     </div>
     {#if listening.recent.length}
       <ul class="album-gallery" aria-label="Recently played tracks">
@@ -327,9 +326,9 @@
         {/each}
       </ul>
       {#if listening.topArtists.length}
-        <div class="artist-line"><p>Top artists this month</p><ul>{#each listening.topArtists as artist}<li><a href={artist.link} target="_blank" rel="noopener noreferrer" title={`${artist.plays} plays`}>{#if artist.art}<img src={artist.art} alt="" loading="lazy" width="48" height="48" onerror={(event) => { event.currentTarget.setAttribute("hidden", ""); }} />{/if}<span>{artist.name}</span></a></li>{/each}</ul></div>
+        <div class="artist-line"><p>Top artists this month</p><ul>{#each listening.topArtists as artist}<li><a href={artist.link} target="_blank" rel="noopener noreferrer">{#if artist.art}<img src={artist.art} alt="" loading="lazy" width="48" height="48" onerror={(event) => { event.currentTarget.setAttribute("hidden", ""); }} />{/if}<span>{artist.name}</span></a></li>{/each}</ul></div>
       {/if}
-    {:else}<p class="text-neutral">Recent listening is unavailable. Try again in a minute or visit Last.fm.</p>{/if}
+    {:else}<p class="text-neutral">Recent listening is unavailable. Try again in a minute or visit Spotify.</p>{/if}
   </div>
   <div class="activity-section deck-journal">
     <p class="media-label">Tabletop</p>

@@ -27,7 +27,6 @@ export const SITE_CONFIG: SiteConfig = {
   activity: {
     letterboxd: "yoyojesus",
     letterboxdFavorites: ["the-martian", "scott-pilgrim-vs-the-world", "the-social-network", "ford-v-ferrari"],
-    lastfm: "yoyojesus",
     steam: "76561198820308988",
     xbox: "Yoyojesus",
     github: "yoyojesus",
