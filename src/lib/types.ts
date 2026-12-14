@@ -10,7 +10,6 @@ export interface SiteConfig extends HeaderProps {
     letterboxd: string;
     /** Letterboxd film slugs for the profile's top four, in display order. */
     letterboxdFavorites: string[];
-    lastfm: string;
     steam: string;
     xbox: string;
     github: string;

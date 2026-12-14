@@ -12,14 +12,14 @@
 
   let { data } = $props();
 
-  const { letterboxd, lastfm, steam, xbox, archidekt } = SITE_CONFIG.activity;
+  const { letterboxd, steam, xbox, archidekt } = SITE_CONFIG.activity;
 
   // svelte-ignore state_referenced_locally
   let films = $state(data.films);
   // svelte-ignore state_referenced_locally
   let listening = $state(data.listening);
 
-  // Poll Letterboxd and Last.fm while the tab is visible so "now playing" stays current.
+  // Poll Letterboxd and Spotify while the tab is visible so "now playing" stays current.
   $effect(() => {
     const refresh = async () => {
       if (document.hidden) return;
@@ -63,7 +63,6 @@
     favoriteFilms={data.favoriteFilms}
     {listening}
     letterboxdUser={letterboxd}
-    lastfmUser={lastfm}
     gaming={data.gaming}
     steamId={steam}
     xboxGames={data.xboxGames}

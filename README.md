@@ -2,7 +2,7 @@
 
 Serves to show case my work and experience. Originally based on the astro-zen vercel template, now running on SvelteKit.
 
-The "When I'm Not Coding" section (Letterboxd, Last.fm, Steam) is rendered on each request and cached at Vercel's edge for 60 seconds, so it stays current without redeploying.
+The "When I'm Not Coding" section (Letterboxd, Spotify, Steam) is rendered on each request and cached at Vercel's edge for 60 seconds, so it stays current without redeploying.
 
 ## Getting Started
 
