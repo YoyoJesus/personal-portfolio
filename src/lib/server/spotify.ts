@@ -83,7 +83,7 @@ export async function getListening(): Promise<Listening> {
       profile ? null : get<{ external_urls: { spotify?: string } }>("/me").catch(() => null),
       get<{ is_playing: boolean; item: SpotifyTrack | null }>("/me/player/currently-playing").catch(() => null),
       get<{ items: { track: SpotifyTrack }[] }>("/me/player/recently-played?limit=20"),
-      get<{ items: SpotifyArtist[] }>("/me/top/artists?time_range=short_term&limit=5"),
+      get<{ items: SpotifyArtist[] }>("/me/top/artists?time_range=short_term&limit=5").catch(() => null),
     ]);
     const tracks = [
       // Podcasts and local files come back without a usable track id.
