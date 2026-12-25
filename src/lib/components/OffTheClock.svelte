@@ -26,16 +26,15 @@
     favoriteFilms: FavoriteFilm[];
     listening: Listening;
     letterboxdUser: string;
-    gaming: Gaming;
+    games: Promise<[Gaming, Game[]]>;
     steamId: string;
-    xboxGames: Game[];
     xboxGamertag: string;
     favoriteGames: FavoriteGame[];
     decks: CommanderDeck[];
     archidektUser: string;
   }
 
-  let { films, favoriteFilms, listening, letterboxdUser, gaming, steamId, xboxGames, xboxGamertag, favoriteGames, decks, archidektUser }: Props = $props();
+  let { films, favoriteFilms, listening, letterboxdUser, games, steamId, xboxGamertag, favoriteGames, decks, archidektUser }: Props = $props();
 
   const watchedOn = (d: string) =>
     new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -43,14 +42,13 @@
     rating == null ? "" : "★".repeat(Math.floor(rating)) + (rating % 1 ? "½" : "");
 
   // Recently played games lead, then the most hours across both platforms.
-  const rotation = $derived(
+  const rotationOf = (steamGames: Game[], xboxGames: Game[]) =>
     [
-      ...gaming.games.map((g) => ({ ...g, platform: "Steam" })),
+      ...steamGames.map((g) => ({ ...g, platform: "Steam" })),
       ...xboxGames.map((g) => ({ ...g, platform: "Xbox" })),
     ]
       .sort((a, b) => Number(b.recent) - Number(a.recent) || b.hours - a.hours)
-      .slice(0, 5),
-  );
+      .slice(0, 5);
 
   // Index of the film whose review popover is open; spoiler reviews stay blurred until revealed.
   let openReview = $state<number | null>(null);
@@ -251,6 +249,19 @@
         </a>
       </span>
     </div>
+    {#await games}
+      <p class="sr-only" role="status">Loading games</p>
+      <ul class="film-shelf" aria-hidden="true">
+        {#each { length: 5 }}
+          <li class="film-entry">
+            <div class="aspect-[2/3] w-full rounded-lg border border-neutral/20 bg-surface motion-safe:animate-pulse"></div>
+            <p class="film-name"></p>
+            <div class="film-rating"></div>
+          </li>
+        {/each}
+      </ul>
+    {:then [gaming, xboxGames]}
+    {@const rotation = rotationOf(gaming.games, xboxGames)}
     {#if rotation.length}
       <ul class="film-shelf">
         {#each rotation as g}
@@ -281,6 +292,7 @@
           : "Steam and Xbox didn't respond. Try refreshing in a minute."}
       </p>
     {/if}
+    {/await}
     {#if favoriteGames.length}
       <div class="top-four">
         <h4 class="top-four-title">{hacker.on ? "$ sort -r favorites" : "All-time favorite games"}</h4>

@@ -20,7 +20,7 @@ const ART = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps"
 // Older games have no portrait art, so fall back to the wide header image.
 async function coverFor(appid: number) {
   const portrait = `${ART}/${appid}/library_600x900.jpg`;
-  const res = await fetch(portrait, { method: "HEAD" }).catch(() => null);
+  const res = await fetch(portrait, { method: "HEAD", signal: AbortSignal.timeout(3000) }).catch(() => null);
   return res?.ok ? portrait : `${ART}/${appid}/header.jpg`;
 }
 
@@ -28,7 +28,10 @@ export async function getTopGames(steamId: string, limit = 5): Promise<Gaming> {
   const key = env.STEAM_API_KEY;
   if (!key) return { games: [], missingKey: true };
   try {
-    const res = await fetch(`${API}?key=${key}&steamid=${steamId}&include_appinfo=1&include_played_free_games=1&format=json`);
+    const res = await fetch(
+      `${API}?key=${key}&steamid=${steamId}&include_appinfo=1&include_played_free_games=1&format=json`,
+      { signal: AbortSignal.timeout(5000) },
+    );
     const owned: any[] = (await res.json()).response?.games ?? [];
     const top = owned.sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, limit);
     const games = await Promise.all(

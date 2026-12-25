@@ -32,6 +32,8 @@ async function xbl<T>(key: string, path: string, body?: unknown): Promise<T> {
       "Content-Type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
+    // The stats call alone often takes 5 seconds or more.
+    signal: AbortSignal.timeout(15_000),
   });
   if (!res.ok) throw new Error(`OpenXBL ${path} ${res.status}`);
   const { content } = await res.json();
