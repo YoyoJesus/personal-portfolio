@@ -38,7 +38,10 @@ function parseReview(item: string): Pick<Film, "review" | "spoilers"> {
 
 export async function getRecentFilms(user: string, limit = 10): Promise<Film[]> {
   try {
-    const res = await fetch(`https://letterboxd.com/${user}/rss/`, { headers: { "User-Agent": "Mozilla/5.0" } });
+    const res = await fetch(`https://letterboxd.com/${user}/rss/`, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) return [];
     const xml = await res.text();
     return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]

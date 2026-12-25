@@ -15,7 +15,7 @@ const API = "https://github-contributions-api.jogruber.de/v4";
 
 export async function getContributions(user: string): Promise<Contributions> {
   try {
-    const res = await fetch(`${API}/${user}?y=last`);
+    const res = await fetch(`${API}/${user}?y=last`, { signal: AbortSignal.timeout(5000) });
     const data = await res.json();
     const days: Day[] = (data.contributions ?? []).map(({ date, count, level }: Day) => ({ date, count, level }));
     if (!days.length) return { total: 0, weeks: [], months: [] };

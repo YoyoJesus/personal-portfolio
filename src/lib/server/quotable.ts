@@ -80,6 +80,7 @@ export function getQuote(): Promise<Quote | null> {
   return new Promise((resolve) => {
     const req = get(API, { rejectUnauthorized: false, timeout: 3000 }, (res) => {
       let body = "";
+      res.setEncoding("utf8");
       res.on("data", (chunk) => (body += chunk));
       res.on("end", () => {
         try {
@@ -91,6 +92,8 @@ export function getQuote(): Promise<Quote | null> {
         }
       });
     });
+    // Also covers a response cut off midway, which emits neither "end" nor a request error.
+    req.on("close", () => resolve(null));
     req.on("timeout", () => req.destroy());
     req.on("error", () => resolve(null));
   });
