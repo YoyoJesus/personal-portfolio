@@ -63,9 +63,8 @@
     favoriteFilms={data.favoriteFilms}
     {listening}
     letterboxdUser={letterboxd}
-    gaming={data.gaming}
+    games={data.games}
     steamId={steam}
-    xboxGames={data.xboxGames}
     xboxGamertag={xbox}
     favoriteGames={SITE_CONTENT.favoriteGames}
     decks={data.decks}
