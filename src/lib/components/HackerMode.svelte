@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import NoiseField from "./NoiseField.svelte";
-  import { HACKER_ALIAS, HACKER_FAVICON, HACKER_HASHES, HACKER_HOST, finishSequence, hacker, restoreHacker, setHacker } from "$lib/hacker.svelte";
+  import { HACKER_ALIAS, HACKER_FAVICON, HACKER_HASHES, HACKER_HOST, finishSequence, hacker, restoreHacker, setHacker } from "#lib/hacker.svelte.ts";
 
   const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   const PASSPHRASE = "hacker";
@@ -104,7 +104,7 @@
 
   <button
     type="button"
-    class="fixed bottom-4 left-4 z-[70] cursor-pointer border border-primary/60 bg-black/80 px-3 py-1.5 text-xs text-primary backdrop-blur-sm transition-colors hover:bg-primary hover:text-black"
+    class="fixed top-24 right-4 z-[70] cursor-pointer border border-primary/60 bg-black/80 px-3 py-1.5 text-xs text-primary backdrop-blur-sm transition-colors hover:bg-primary hover:text-black"
     onclick={() => setHacker(false)}
   >
     exit hacker mode

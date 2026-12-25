@@ -1,16 +1,24 @@
 <script lang="ts">
-  import { SITE_CONFIG, SITE_CONTENT } from "$lib/config";
-  import Hero from "$lib/components/Hero.svelte";
-  import Education from "$lib/components/Education.svelte";
-  import Certifications from "$lib/components/Certifications.svelte";
-  import Experience from "$lib/components/Experience.svelte";
-  import Projects from "$lib/components/Projects.svelte";
-  import Workspace from "$lib/components/Workspace.svelte";
-  import OffTheClock from "$lib/components/OffTheClock.svelte";
-  import HeroActivity from "$lib/components/HeroActivity.svelte";
-  import About from "$lib/components/About.svelte";
+  import { onMount } from "svelte";
+  import type { Game, Gaming } from "#lib/server/steam.ts";
+  import { SITE_CONFIG, SITE_CONTENT } from "#lib/config.ts";
+  import Hero from "#lib/components/Hero.svelte";
+  import Education from "#lib/components/Education.svelte";
+  import Certifications from "#lib/components/Certifications.svelte";
+  import Experience from "#lib/components/Experience.svelte";
+  import Projects from "#lib/components/Projects.svelte";
+  import Workspace from "#lib/components/Workspace.svelte";
+  import OffTheClock from "#lib/components/OffTheClock.svelte";
+  import HeroActivity from "#lib/components/HeroActivity.svelte";
+  import About from "#lib/components/About.svelte";
 
   let { data } = $props();
+
+  let games = $state<{ gaming: Gaming; xboxGames: Game[] } | null>(null);
+  onMount(async () => {
+    const res = await fetch("/api/games").catch(() => null);
+    games = res?.ok ? await res.json() : { gaming: { games: [], missingKey: false }, xboxGames: [] };
+  });
 
   const { letterboxd, steam, xbox, archidekt } = SITE_CONFIG.activity;
 
@@ -63,7 +71,7 @@
     favoriteFilms={data.favoriteFilms}
     {listening}
     letterboxdUser={letterboxd}
-    games={data.games}
+    {games}
     steamId={steam}
     xboxGamertag={xbox}
     favoriteGames={SITE_CONTENT.favoriteGames}

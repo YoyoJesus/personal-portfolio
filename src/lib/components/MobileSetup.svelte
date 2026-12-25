@@ -3,7 +3,7 @@
   import ToolIcon from "./ToolIcon.svelte";
   import IconExpand from "~icons/ph/arrows-out-simple";
   import IconClose from "~icons/ph/x-bold";
-  import type { MobileProps } from "$lib/types";
+  import type { MobileProps } from "#lib/types.ts";
   let { mobile }: { mobile: MobileProps } = $props();
   const appNames = ["GitHub", "Termius", "Discord", "Spotify", "Waze", "Google Authenticator"];
   const gearNames = ["CMF Watch Pro 2", "CMF Headphone Pro", "Shokz OpenRun", "Heltec WiFi LoRa 32 V3", "Moleskine Classic Notebook"];

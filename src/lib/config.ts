@@ -281,7 +281,7 @@ export const SITE_CONTENT: SiteContent = {
       languages: [
         { icon: "devicon-rust-original", name: "Rust", languageLink: "https://www.rust-lang.org/" },
         { icon: "devicon-python-plain colored", name: "Python", languageLink: "https://www.python.org/" },
-        { icon: "devicon-flask-original colored", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
+        { icon: "devicon-flask-original", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
         {
           icon: "devicon-typescript-plain colored",
           name: "TypeScript",
@@ -317,7 +317,7 @@ export const SITE_CONTENT: SiteContent = {
       languages: [
         { icon: "devicon-python-plain colored", name: "Python", languageLink: "https://www.python.org/" },
         { icon: "devicon-angular-plain colored", name: "Angular", languageLink: "https://angular.dev/" },
-        { icon: "devicon-flask-original colored", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
+        { icon: "devicon-flask-original", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
         {
           icon: "devicon-raspberrypi-plain colored",
           name: "Raspberry Pi",
@@ -643,7 +643,7 @@ export const SITE_CONTENT: SiteContent = {
       linkWriteup: "https://blog.yoyojesus.xyz/blog/meditrack",
       image: "/meditrack.webp",
       languages: [
-        { icon: "devicon-flask-original colored", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
+        { icon: "devicon-flask-original", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
         { icon: "devicon-mysql-plain colored", name: "MySQL", languageLink: "https://www.mysql.com/" },
         { icon: "devicon-python-plain colored", name: "Python", languageLink: "https://www.python.org/" },
       ],
@@ -877,7 +877,7 @@ export const SITE_CONTENT: SiteContent = {
           { name: "Drizzle", icon: "https://orm.drizzle.team/favicon.ico", href: "https://orm.drizzle.team/" },
           { name: "PostgreSQL", icon: "devicon-postgresql-plain colored", href: "https://www.postgresql.org/" },
           { name: "Python", icon: "devicon-python-plain colored", href: "https://www.python.org/" },
-          { name: "Flask", icon: "devicon-flask-original colored", href: "https://flask.palletsprojects.com/" },
+          { name: "Flask", icon: "devicon-flask-original", href: "https://flask.palletsprojects.com/" },
           { name: "PyTorch", icon: "devicon-pytorch-original colored", href: "https://pytorch.org/" },
           { name: "Playwright", icon: "devicon-playwright-plain colored", href: "https://playwright.dev/" },
           { name: "Typst", icon: "https://typst.app/favicon.ico", href: "https://typst.app/", trying: true },

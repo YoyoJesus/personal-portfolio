@@ -1,5 +1,5 @@
 import { json } from "@sveltejs/kit";
-import { getQuote } from "$lib/server/quotable";
+import { getQuote } from "#lib/server/quotable.ts";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async () => {

@@ -1,8 +1,8 @@
 <script lang="ts">
   import ContributionGraph from "./ContributionGraph.svelte";
-  import { hacker } from "$lib/hacker.svelte";
-  import type { Contributions } from "$lib/server/github";
-  import type { Quote } from "$lib/server/quotable";
+  import { hacker } from "#lib/hacker.svelte.ts";
+  import type { Contributions } from "#lib/server/github.ts";
+  import type { Quote } from "#lib/server/quotable.ts";
   let { contributions, githubUser }: { contributions: Contributions; githubUser: string } = $props();
   let quote = $state<Quote | null>(null);
   $effect(() => {

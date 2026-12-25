@@ -1,6 +1,6 @@
 <script lang="ts">
   import { untrack } from "svelte";
-  import { hacker } from "$lib/hacker.svelte";
+  import { hacker } from "#lib/hacker.svelte.ts";
 
   // A domain-warped noise field, quantized with ordered (Bayer) dithering and rendered at 1/3 resolution
   // so each dither cell reads as a crisp pixel. The cursor pushes the field apart and leaves a faint glow.

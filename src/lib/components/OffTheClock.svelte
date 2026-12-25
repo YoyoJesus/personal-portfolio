@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LinkIcon from "$lib/icons/LinkIcon.svelte";
+  import LinkIcon from "#lib/icons/LinkIcon.svelte";
   import IconLetterboxd from "~icons/simple-icons/letterboxd";
   import IconSpotify from "~icons/simple-icons/spotify";
   import IconSteam from "~icons/simple-icons/steam";
@@ -14,19 +14,20 @@
   import IconCards from "~icons/ph/cards-three-fill";
   import { fade } from "svelte/transition";
   import Section from "./Section.svelte";
-  import type { FavoriteFilm, Film } from "$lib/server/letterboxd";
-  import type { Listening } from "$lib/server/spotify";
-  import type { Game, Gaming } from "$lib/server/steam";
-  import type { CommanderDeck } from "$lib/server/archidekt";
-  import type { FavoriteGame } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { FavoriteFilm, Film } from "#lib/server/letterboxd.ts";
+  import type { Listening } from "#lib/server/spotify.ts";
+  import type { Game, Gaming } from "#lib/server/steam.ts";
+  import type { CommanderDeck } from "#lib/server/archidekt.ts";
+  import type { FavoriteGame } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
 
   interface Props {
     films: Film[];
     favoriteFilms: FavoriteFilm[];
     listening: Listening;
     letterboxdUser: string;
-    games: Promise<[Gaming, Game[]]>;
+    /** Null while loading. */
+    games: { gaming: Gaming; xboxGames: Game[] } | null;
     steamId: string;
     xboxGamertag: string;
     favoriteGames: FavoriteGame[];
@@ -42,13 +43,14 @@
     rating == null ? "" : "★".repeat(Math.floor(rating)) + (rating % 1 ? "½" : "");
 
   // Recently played games lead, then the most hours across both platforms.
-  const rotationOf = (steamGames: Game[], xboxGames: Game[]) =>
+  const rotation = $derived(
     [
-      ...steamGames.map((g) => ({ ...g, platform: "Steam" })),
-      ...xboxGames.map((g) => ({ ...g, platform: "Xbox" })),
+      ...(games?.gaming.games ?? []).map((g) => ({ ...g, platform: "Steam" })),
+      ...(games?.xboxGames ?? []).map((g) => ({ ...g, platform: "Xbox" })),
     ]
       .sort((a, b) => Number(b.recent) - Number(a.recent) || b.hours - a.hours)
-      .slice(0, 5);
+      .slice(0, 5),
+  );
 
   // Index of the film whose review popover is open; spoiler reviews stay blurred until revealed.
   let openReview = $state<number | null>(null);
@@ -249,7 +251,7 @@
         </a>
       </span>
     </div>
-    {#await games}
+    {#if !games}
       <p class="sr-only" role="status">Loading games</p>
       <ul class="film-shelf" aria-hidden="true">
         {#each { length: 5 }}
@@ -260,9 +262,7 @@
           </li>
         {/each}
       </ul>
-    {:then [gaming, xboxGames]}
-    {@const rotation = rotationOf(gaming.games, xboxGames)}
-    {#if rotation.length}
+    {:else if rotation.length}
       <ul class="film-shelf">
         {#each rotation as g}
           <li class="film-entry">
@@ -287,12 +287,11 @@
       </ul>
     {:else}
       <p class="text-sm text-neutral">
-        {gaming.missingKey && !xboxGames.length
+        {games.gaming.missingKey && !games.xboxGames.length
           ? "Games appear here once STEAM_API_KEY is set in .env."
           : "Steam and Xbox didn't respond. Try refreshing in a minute."}
       </p>
     {/if}
-    {/await}
     {#if favoriteGames.length}
       <div class="top-four">
         <h4 class="top-four-title">{hacker.on ? "$ sort -r favorites" : "All-time favorite games"}</h4>

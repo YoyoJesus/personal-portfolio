@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/private";
+import { OPENXBL_API_KEY } from "$app/env/private";
 import type { Game } from "./steam";
 
 interface Title {
@@ -42,7 +42,7 @@ async function xbl<T>(key: string, path: string, body?: unknown): Promise<T> {
 }
 
 export async function getXboxGames(limit = 5): Promise<Game[]> {
-  const key = env.OPENXBL_API_KEY;
+  const key = OPENXBL_API_KEY;
   if (!key) return [];
   if (cache && Date.now() - cache.at < TTL) return cache.games;
   try {

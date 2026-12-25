@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import LinkIcon from "$lib/icons/LinkIcon.svelte";
-  import type { SiteConfig } from "$lib/types";
-  import { HACKER_ALIAS, HACKER_HOST, hacker } from "$lib/hacker.svelte";
+  import LinkIcon from "#lib/icons/LinkIcon.svelte";
+  import type { SiteConfig } from "#lib/types.ts";
+  import { HACKER_ALIAS, HACKER_HOST, hacker } from "#lib/hacker.svelte.ts";
 
   let { author, socialLinks }: Pick<SiteConfig, "author" | "socialLinks"> = $props();
   const currentYear = new Date().getFullYear();

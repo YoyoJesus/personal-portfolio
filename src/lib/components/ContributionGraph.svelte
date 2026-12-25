@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Contributions, Day } from "$lib/server/github";
+  import type { Contributions, Day } from "#lib/server/github.ts";
 
   let { contributions, user }: { contributions: Contributions; user: string } = $props();
 

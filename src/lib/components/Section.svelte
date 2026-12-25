@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, type Snippet } from "svelte";
-  import { kineticLetters } from "$lib/actions/kineticLetters";
-  import { hacker } from "$lib/hacker.svelte";
+  import { kineticLetters } from "#lib/actions/kineticLetters.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
   let { text, href, children, compactEnd = false, level = "h2" }: { text: string; href: string; children: Snippet; compactEnd?: boolean; level?: "h1" | "h2" } = $props();
   let heading: HTMLElement;
   let arrived = $state(false);

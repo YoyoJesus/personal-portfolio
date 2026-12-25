@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/private";
+import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } from "$app/env/private";
 
 export interface Track {
   name: string;
@@ -69,10 +69,9 @@ async function accessToken(id: string, secret: string, refresh: string): Promise
 }
 
 export async function getListening(): Promise<Listening> {
-  const { SPOTIFY_CLIENT_ID: id, SPOTIFY_CLIENT_SECRET: secret, SPOTIFY_REFRESH_TOKEN: refresh } = env;
-  if (!id || !secret || !refresh) return { recent: [], topArtists: [], profile, missingKey: true };
+  if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || !SPOTIFY_REFRESH_TOKEN) return { recent: [], topArtists: [], profile, missingKey: true };
   try {
-    const auth = { authorization: `Bearer ${await accessToken(id, secret, refresh)}` };
+    const auth = { authorization: `Bearer ${await accessToken(SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN)}` };
     const get = async <T>(path: string): Promise<T | null> => {
       const response = await fetch(`${API}${path}`, { headers: auth, signal: AbortSignal.timeout(5000) });
       if (response.status === 204) return null;
