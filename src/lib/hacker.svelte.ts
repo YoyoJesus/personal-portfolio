@@ -14,7 +14,11 @@ export const hacker = $state({ on: false, sequence: null as "boot" | "shutdown" 
 function apply(on: boolean) {
   hacker.on = on;
   document.documentElement.classList.toggle("hacker", on);
-  localStorage.setItem(STORAGE_KEY, on ? "1" : "0");
+  try {
+    localStorage.setItem(STORAGE_KEY, on ? "1" : "0");
+  } catch {
+    // Storage is blocked, so the mode lasts until the page closes.
+  }
 }
 
 /** Enter plays the boot log over the themed site; exit plays the shutdown log before restoring it. */
@@ -31,6 +35,10 @@ export function finishSequence() {
 
 /** Restore a previous session without replaying the boot sequence. */
 export function restoreHacker() {
-  hacker.on = localStorage.getItem(STORAGE_KEY) === "1";
+  try {
+    hacker.on = localStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    // Storage is blocked, so there is nothing to restore.
+  }
   document.documentElement.classList.toggle("hacker", hacker.on);
 }

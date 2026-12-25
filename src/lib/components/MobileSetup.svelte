@@ -9,7 +9,6 @@
   const gearNames = ["CMF Watch Pro 2", "CMF Headphone Pro", "Shokz OpenRun", "Heltec WiFi LoRa 32 V3", "Moleskine Classic Notebook"];
   const apps = $derived(appNames.flatMap(name => mobile.apps.filter(item => item.name === name)));
   const gear = $derived(gearNames.flatMap(name => mobile.gear.filter(item => item.name === name)));
-  const phoneApps = $derived(mobile.apps.filter(item => item.name !== "Claude"));
   let canExpand = $state(false);
   let phonePopover: HTMLDivElement;
 
@@ -60,7 +59,7 @@
       <button type="button" class="phone-close" popovertarget="phone-apps" popovertargetaction="hide" aria-label="Close phone apps"><IconClose /></button>
     </div>
     <ul class="full-apps" aria-label="Phone apps">
-      {#each phoneApps as item}
+      {#each mobile.apps as item}
         <li>
           {#snippet appContent()}<span class="full-app-icon">{#if item.icon}<ToolIcon icon={item.icon} />{/if}</span><span>{item.label ?? item.name}</span>{/snippet}
           {#if item.href}<a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.name}>{@render appContent()}</a>{:else}<span class="full-app">{@render appContent()}</span>{/if}

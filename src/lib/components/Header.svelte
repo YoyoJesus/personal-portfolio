@@ -23,7 +23,8 @@
           if (entry.isIntersecting) active = `#${entry.target.id}`;
         }
       },
-      { threshold: 0.5 },
+      // A section is active while it crosses the middle of the screen, however tall it is.
+      { rootMargin: "-50% 0px" },
     );
     const observe = () => sections.forEach((section) => observer.observe(section));
     const onVisibility = () => (document.visibilityState === "hidden" ? observer.disconnect() : observe());
@@ -45,7 +46,6 @@
       width="45"
       height="45"
       alt="website logo"
-      loading="lazy"
       decoding="async"
     />
   </a>
@@ -54,6 +54,7 @@
     type="button"
     id="menu-button"
     class="px-1.5 text-neutral lg:hidden"
+    aria-label="Menu"
     aria-expanded={menuOpen}
     aria-controls="main-menu"
     onclick={toggleMenu}
