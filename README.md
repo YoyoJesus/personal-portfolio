@@ -2,7 +2,9 @@
 
 Serves to show case my work and experience. Originally based on the astro-zen vercel template, now running on SvelteKit.
 
-The "When I'm Not Coding" section (Letterboxd, Spotify, Steam) is rendered on each request and cached at Vercel's edge for 60 seconds, so it stays current without redeploying.
+The "When I'm Not Coding" section (Letterboxd, Spotify, Steam) is rendered on the server and cached at Vercel's edge. After 60 seconds a cached page is refreshed in the background, so it stays current without redeploying. Games stream in after the rest of the page because the Xbox API is slow.
+
+Project icons come from a subset of Devicon. After adding a `devicon-*` icon to `src/lib/config.ts`, run `python scripts/devicon-subset.py` (needs `fonttools` and `brotli`).
 
 ## Getting Started
 

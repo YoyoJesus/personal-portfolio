@@ -1,7 +1,10 @@
 <script lang="ts">
   import "@fontsource/be-vietnam-pro";
   import "@fontsource-variable/gabarito";
+  import bodyFont from "@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url";
+  import headingFont from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
   import "../app.css";
+  import "../devicon.css";
   import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
   import { SITE_CONFIG } from "$lib/config";
@@ -28,6 +31,8 @@
 </script>
 
 <svelte:head>
+  <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
   <meta name="description" content={description} />
   <meta name="author" content={author} />
   <title>{hacker.on ? `${HACKER_ALIAS} :: terminal` : title}</title>

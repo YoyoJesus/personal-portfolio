@@ -22,8 +22,8 @@ export const SITE_CONFIG: SiteConfig = {
     { text: "Github", href: "https://github.com/yoyojesus" },
     { text: "Youtube", href: "https://www.youtube.com/@yoyojesus" },
   ],
-  socialImage: "/zen-og.png",
-  canonicalURL: "https://dev.asternberg.xyz",
+  socialImage: "/history/current-desktop.webp",
+  canonicalURL: "https://asternberg.xyz",
   activity: {
     letterboxd: "yoyojesus",
     letterboxdFavorites: ["the-martian", "scott-pilgrim-vs-the-world", "the-social-network", "ford-v-ferrari"],
@@ -360,7 +360,7 @@ export const SITE_CONTENT: SiteContent = {
       linkSource: "https://github.com/nexhacks2026/nexhacks-2026",
       linkWriteup: "https://devpost.com/software/triage-flow",
       linkVideo: "https://youtu.be/ljD6mwbQLj0",
-      image: "/narrow.png",
+      image: "/narrow.webp",
       languages: [
         { icon: "devicon-python-plain colored", name: "Python", languageLink: "https://www.python.org/" },
         { icon: "devicon-fastapi-plain colored", name: "FastAPI", languageLink: "https://fastapi.tiangolo.com/" },
@@ -618,7 +618,7 @@ export const SITE_CONTENT: SiteContent = {
       linkPreview: "/",
       linkSource: "https://github.com/YoyoJesus/SCI-Lab-BadgeSoftware",
       linkWriteup: "/",
-      image: "/bage.jpg",
+      image: "/bage.webp",
       languages: [
         { icon: "devicon-python-plain colored", name: "Python", languageLink: "https://www.python.org/" },
         { icon: "devicon-arduino-plain colored", name: "Arduino", languageLink: "https://www.arduino.cc/" },
@@ -641,7 +641,7 @@ export const SITE_CONTENT: SiteContent = {
       linkPreview: "/",
       linkSource: "https://github.com/EnderHubris/MediTrack",
       linkWriteup: "https://blog.yoyojesus.xyz/blog/meditrack",
-      image: "/meditrack.png",
+      image: "/meditrack.webp",
       languages: [
         { icon: "devicon-flask-original colored", name: "Flask", languageLink: "https://flask.palletsprojects.com/" },
         { icon: "devicon-mysql-plain colored", name: "MySQL", languageLink: "https://www.mysql.com/" },
@@ -674,7 +674,7 @@ export const SITE_CONTENT: SiteContent = {
       linkPreview: "/",
       linkSource: "https://github.com/arizotaz/discord_clone",
       linkWriteup: "https://blog.yoyojesus.xyz/blog/ripple-chat",
-      image: "/ripple-chat.png",
+      image: "/ripple-chat.webp",
       languages: [
         { icon: "devicon-react-original colored", name: "React", languageLink: "https://react.dev/" },
         { icon: "devicon-nodejs-plain colored", name: "Node.js", languageLink: "https://nodejs.org/" },
@@ -956,7 +956,7 @@ export const SITE_CONTENT: SiteContent = {
         title: "Recon & Network",
         items: [
           { name: "nmap", icon: "https://nmap.org/favicon.ico", href: "https://nmap.org/" },
-          { name: "Wireshark", icon: "devicon-wireshark-plain colored", href: "https://www.wireshark.org/" },
+          { name: "Wireshark", icon: "https://api.iconify.design/devicon/wireshark.svg", href: "https://www.wireshark.org/" },
           { name: "Angry IP Scanner", icon: "https://angryip.org/favicon.ico", href: "https://angryip.org/" },
           { name: "Scapy", icon: "devicon-python-plain colored", href: "https://scapy.net/" },
         ],
