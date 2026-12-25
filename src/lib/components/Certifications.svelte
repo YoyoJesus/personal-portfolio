@@ -1,7 +1,7 @@
 <script lang="ts">
   import Section from "./Section.svelte";
-  import type { CertificationProps } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { CertificationProps } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
   import IconArrow from "~icons/ph/arrow-up-right";
   let { certifications }: { certifications: CertificationProps[] } = $props();
 

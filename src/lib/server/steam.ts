@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/private";
+import { STEAM_API_KEY } from "$app/env/private";
 
 export interface Game {
   name: string;
@@ -25,7 +25,7 @@ async function coverFor(appid: number) {
 }
 
 export async function getTopGames(steamId: string, limit = 5): Promise<Gaming> {
-  const key = env.STEAM_API_KEY;
+  const key = STEAM_API_KEY;
   if (!key) return { games: [], missingKey: true };
   try {
     const res = await fetch(

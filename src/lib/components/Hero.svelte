@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { kineticLetters } from "$lib/actions/kineticLetters";
+  import { kineticLetters } from "#lib/actions/kineticLetters.ts";
   import NoiseField from "./NoiseField.svelte";
-  import type { HackerHeroProps, HeroProps } from "$lib/types";
-  import { HACKER_ALIAS, hacker } from "$lib/hacker.svelte";
+  import type { HackerHeroProps, HeroProps } from "#lib/types.ts";
+  import { HACKER_ALIAS, hacker } from "#lib/hacker.svelte.ts";
   import ContactForm from "./ContactForm.svelte";
   let contactOpen = $state(false);
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   import Section from "./Section.svelte";
-  import type { ExperienceProps } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { ExperienceProps } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
 
   let {
     text,

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Section from "./Section.svelte";
-  import type { AboutProps, HeroProps } from "$lib/types";
-  import { HACKER_ALIAS, HACKER_AVATAR, hacker } from "$lib/hacker.svelte";
+  import type { AboutProps, HeroProps } from "#lib/types.ts";
+  import { HACKER_ALIAS, HACKER_AVATAR, hacker } from "#lib/hacker.svelte.ts";
 
   let {
     description,

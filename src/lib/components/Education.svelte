@@ -1,7 +1,7 @@
 <script lang="ts">
   import Section from "./Section.svelte";
-  import type { EducationProps } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { EducationProps } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
   let { entries }: { entries: EducationProps[] } = $props();
 </script>
 

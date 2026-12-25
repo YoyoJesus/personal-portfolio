@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LinkIcon from "$lib/icons/LinkIcon.svelte";
+  import LinkIcon from "#lib/icons/LinkIcon.svelte";
   import IconLetterboxd from "~icons/simple-icons/letterboxd";
   import IconSpotify from "~icons/simple-icons/spotify";
   import IconSteam from "~icons/simple-icons/steam";
@@ -14,12 +14,12 @@
   import IconCards from "~icons/ph/cards-three-fill";
   import { fade } from "svelte/transition";
   import Section from "./Section.svelte";
-  import type { FavoriteFilm, Film } from "$lib/server/letterboxd";
-  import type { Listening } from "$lib/server/spotify";
-  import type { Game, Gaming } from "$lib/server/steam";
-  import type { CommanderDeck } from "$lib/server/archidekt";
-  import type { FavoriteGame } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { FavoriteFilm, Film } from "#lib/server/letterboxd.ts";
+  import type { Listening } from "#lib/server/spotify.ts";
+  import type { Game, Gaming } from "#lib/server/steam.ts";
+  import type { CommanderDeck } from "#lib/server/archidekt.ts";
+  import type { FavoriteGame } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
 
   interface Props {
     films: Film[];

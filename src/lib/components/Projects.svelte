@@ -1,10 +1,10 @@
 <script lang="ts">
-  import LinkIcon from "$lib/icons/LinkIcon.svelte";
+  import LinkIcon from "#lib/icons/LinkIcon.svelte";
   import { onMount } from "svelte";
   import Section from "./Section.svelte";
   import ToolIcon from "./ToolIcon.svelte";
-  import type { LanguageProps, ProjectProps } from "$lib/types";
-  import { hacker } from "$lib/hacker.svelte";
+  import type { LanguageProps, ProjectProps } from "#lib/types.ts";
+  import { hacker } from "#lib/hacker.svelte.ts";
 
   let { projects: allProjects, hackerOrder }: { projects: ProjectProps[]; hackerOrder: string[] } = $props();
 

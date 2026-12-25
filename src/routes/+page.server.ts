@@ -1,10 +1,10 @@
-import { SITE_CONFIG } from "$lib/config";
-import { getFavoriteFilms, getRecentFilms } from "$lib/server/letterboxd";
-import { getListening } from "$lib/server/spotify";
-import { getTopGames } from "$lib/server/steam";
-import { getXboxGames } from "$lib/server/xbox";
-import { getContributions } from "$lib/server/github";
-import { getCommanderDecks } from "$lib/server/archidekt";
+import { SITE_CONFIG } from "#lib/config.ts";
+import { getFavoriteFilms, getRecentFilms } from "#lib/server/letterboxd.ts";
+import { getListening } from "#lib/server/spotify.ts";
+import { getTopGames } from "#lib/server/steam.ts";
+import { getXboxGames } from "#lib/server/xbox.ts";
+import { getContributions } from "#lib/server/github.ts";
+import { getCommanderDecks } from "#lib/server/archidekt.ts";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async ({ setHeaders }) => {

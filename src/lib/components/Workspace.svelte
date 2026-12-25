@@ -1,11 +1,11 @@
 <script lang="ts">
-  import LinkIcon from "$lib/icons/LinkIcon.svelte";
+  import LinkIcon from "#lib/icons/LinkIcon.svelte";
   import { fade } from "svelte/transition";
   import Section from "./Section.svelte";
   import ToolIcon from "./ToolIcon.svelte";
   import MobileSetup from "./MobileSetup.svelte";
-  import type { MobileProps, WorkspaceItem, WorkspaceProps } from "$lib/types";
-  import { HACKER_ALIAS, HACKER_HOST, hacker } from "$lib/hacker.svelte";
+  import type { MobileProps, WorkspaceItem, WorkspaceProps } from "#lib/types.ts";
+  import { HACKER_ALIAS, HACKER_HOST, hacker } from "#lib/hacker.svelte.ts";
 
   let {
     workspace,

@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { SITE_CONFIG, SITE_CONTENT } from "$lib/config";
-  import Hero from "$lib/components/Hero.svelte";
-  import Education from "$lib/components/Education.svelte";
-  import Certifications from "$lib/components/Certifications.svelte";
-  import Experience from "$lib/components/Experience.svelte";
-  import Projects from "$lib/components/Projects.svelte";
-  import Workspace from "$lib/components/Workspace.svelte";
-  import OffTheClock from "$lib/components/OffTheClock.svelte";
-  import HeroActivity from "$lib/components/HeroActivity.svelte";
-  import About from "$lib/components/About.svelte";
+  import { SITE_CONFIG, SITE_CONTENT } from "#lib/config.ts";
+  import Hero from "#lib/components/Hero.svelte";
+  import Education from "#lib/components/Education.svelte";
+  import Certifications from "#lib/components/Certifications.svelte";
+  import Experience from "#lib/components/Experience.svelte";
+  import Projects from "#lib/components/Projects.svelte";
+  import Workspace from "#lib/components/Workspace.svelte";
+  import OffTheClock from "#lib/components/OffTheClock.svelte";
+  import HeroActivity from "#lib/components/HeroActivity.svelte";
+  import About from "#lib/components/About.svelte";
 
   let { data } = $props();
 

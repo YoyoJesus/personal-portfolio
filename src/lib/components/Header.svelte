@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import Menu from "$lib/icons/Menu.svelte";
-  import type { HeaderProps } from "$lib/types";
-  import { HACKER_LOGO, hacker } from "$lib/hacker.svelte";
+  import Menu from "#lib/icons/Menu.svelte";
+  import type { HeaderProps } from "#lib/types.ts";
+  import { HACKER_LOGO, hacker } from "#lib/hacker.svelte.ts";
 
   let { siteLogo, navLinks }: HeaderProps = $props();
 

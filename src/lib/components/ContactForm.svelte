@@ -1,6 +1,6 @@
 <script lang="ts">
   import emailjs from "@emailjs/browser";
-  import { PUBLIC_EMAILJS_PUBLIC_KEY, PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID } from "$env/static/public";
+  import { PUBLIC_EMAILJS_PUBLIC_KEY, PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID } from "$app/env/public";
 
   let { open = $bindable(false) } = $props();
 

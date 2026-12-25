@@ -2,8 +2,8 @@
   import Section from "./Section.svelte";
   import { tick } from "svelte";
   import IconClose from "~icons/ph/x-bold";
-  import { hacker } from "$lib/hacker.svelte";
-  import type { SiteVersion } from "$lib/types";
+  import { hacker } from "#lib/hacker.svelte.ts";
+  import type { SiteVersion } from "#lib/types.ts";
 
   let { versions }: { versions: SiteVersion[] } = $props();
 

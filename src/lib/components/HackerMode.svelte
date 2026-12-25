@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import NoiseField from "./NoiseField.svelte";
-  import { HACKER_ALIAS, HACKER_FAVICON, HACKER_HASHES, HACKER_HOST, finishSequence, hacker, restoreHacker, setHacker } from "$lib/hacker.svelte";
+  import { HACKER_ALIAS, HACKER_FAVICON, HACKER_HASHES, HACKER_HOST, finishSequence, hacker, restoreHacker, setHacker } from "#lib/hacker.svelte.ts";
 
   const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   const PASSPHRASE = "hacker";

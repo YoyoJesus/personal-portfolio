@@ -7,12 +7,12 @@
   import "../devicon.css";
   import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
-  import { SITE_CONFIG } from "$lib/config";
-  import NoiseField from "$lib/components/NoiseField.svelte";
-  import Header from "$lib/components/Header.svelte";
-  import Footer from "$lib/components/Footer.svelte";
-  import HackerMode from "$lib/components/HackerMode.svelte";
-  import { HACKER_ALIAS, hacker } from "$lib/hacker.svelte";
+  import { SITE_CONFIG } from "#lib/config.ts";
+  import NoiseField from "#lib/components/NoiseField.svelte";
+  import Header from "#lib/components/Header.svelte";
+  import Footer from "#lib/components/Footer.svelte";
+  import HackerMode from "#lib/components/HackerMode.svelte";
+  import { HACKER_ALIAS, hacker } from "#lib/hacker.svelte.ts";
 
   let { children } = $props();
 

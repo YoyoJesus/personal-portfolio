@@ -1,7 +1,7 @@
 import { json } from "@sveltejs/kit";
-import { SITE_CONFIG } from "$lib/config";
-import { getRecentFilms } from "$lib/server/letterboxd";
-import { getListening } from "$lib/server/spotify";
+import { SITE_CONFIG } from "#lib/config.ts";
+import { getRecentFilms } from "#lib/server/letterboxd.ts";
+import { getListening } from "#lib/server/spotify.ts";
 import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async () => {
