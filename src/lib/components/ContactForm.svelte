@@ -4,59 +4,60 @@
 
   let { open = $bindable(false) } = $props();
 
+  let dialog: HTMLDialogElement;
   let form: HTMLFormElement;
   let sending = $state(false);
-  let toast = $state({ visible: false, message: "", isError: false });
+  let failed = $state(false);
+  let sent = $state(false);
   let toastTimeout: ReturnType<typeof setTimeout>;
 
   $effect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) dialog.showModal();
+    else dialog.close();
   });
-
-  function showToast(message: string, isError = false) {
-    toast = { visible: true, message, isError };
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => (toast.visible = false), 5000);
-  }
-
-  function closeModal() {
-    open = false;
-    form.reset();
-  }
 
   async function onsubmit(e: SubmitEvent) {
     e.preventDefault();
     sending = true;
+    failed = false;
     try {
       await emailjs.sendForm(PUBLIC_EMAILJS_SERVICE_ID, PUBLIC_EMAILJS_TEMPLATE_ID, form, PUBLIC_EMAILJS_PUBLIC_KEY);
-      showToast("Message sent successfully! I'll get back to you soon.", false);
-      closeModal();
+      form.reset();
+      open = false;
+      sent = true;
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => (sent = false), 5000);
     } catch (error) {
       console.error("EmailJS Error:", error);
-      showToast("Failed to send message. Please try again.", true);
+      failed = true;
     } finally {
       sending = false;
     }
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div
+<!-- The keyboard equivalent of the backdrop click is Escape, which <dialog> handles. -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<dialog
   id="contact-modal"
-  class={["fixed inset-0 z-50 items-center justify-center bg-black/70 backdrop-blur-sm", open ? "flex" : "hidden"]}
-  onclick={(e) => e.target === e.currentTarget && closeModal()}
+  aria-labelledby="contact-title"
+  class="fixed inset-0 h-full max-h-none w-full max-w-none items-center justify-center bg-black/70 backdrop-blur-sm open:flex"
+  bind:this={dialog}
+  onclose={() => (open = false)}
+  onclick={(e) => e.target === e.currentTarget && (open = false)}
 >
   <div class="relative w-full max-w-md rounded-2xl border border-neutral/20 bg-surface p-8 shadow-2xl">
     <button
       id="close-modal"
       class="absolute top-4 right-4 text-2xl text-neutral transition-colors hover:text-white"
       aria-label="Close modal"
-      onclick={closeModal}
+      onclick={() => (open = false)}
     >
       ×
     </button>
 
-    <h2 class="mb-6 font-serif text-3xl font-bold text-white">Get in Touch</h2>
+    <h2 id="contact-title" class="mb-6 font-serif text-3xl font-bold text-white">Get in Touch</h2>
 
     <form id="contact-form" class="space-y-4" bind:this={form} {onsubmit}>
       <div class="form-group">
@@ -103,20 +104,23 @@
       >
         {sending ? "Sending..." : "Send Message"}
       </button>
+      {#if failed}
+        <p role="alert" class="text-sm font-medium text-red-400">Failed to send message. Please try again.</p>
+      {/if}
     </form>
   </div>
-</div>
+</dialog>
 
 <!-- Toast Notification -->
 <div
   id="toast"
+  role="status"
   class={[
-    "fixed top-4 right-4 z-[60] min-w-[300px] rounded-lg border px-6 py-4 shadow-lg backdrop-blur-sm",
-    toast.isError ? "border-red-500/20 bg-red-500/10" : "border-green-500/20 bg-green-500/10",
-    !toast.visible && "hidden",
+    "fixed top-4 right-4 z-[60] min-w-[300px] rounded-lg border border-green-500/20 bg-green-500/10 px-6 py-4 shadow-lg backdrop-blur-sm",
+    !sent && "sr-only",
   ]}
 >
-  <p id="toast-message" class={["text-sm font-medium", toast.isError ? "text-red-400" : "text-green-400"]}>
-    {toast.message}
-  </p>
+  {#if sent}
+    <p class="text-sm font-medium text-green-400">Message sent successfully! I'll get back to you soon.</p>
+  {/if}
 </div>
