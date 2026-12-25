@@ -4,7 +4,6 @@ export const SITE_CONFIG: SiteConfig = {
   title: "Austin Sternberg - Computer Science Student",
   author: "Austin Sternberg",
   description: "CS Senior @ Kent State, with a passion for web development & cybersecurity.",
-  lang: "en",
   siteLogo: "/austin-small.jpg",
   navLinks: [
     { text: "Experience", href: "#experience" },
@@ -38,16 +37,13 @@ export const SITE_CONFIG: SiteConfig = {
 export const SITE_CONTENT: SiteContent = {
   hero: {
     name: "Austin Sternberg",
-    specialty: "Computer Science Student",
     summary:
       "CS Senior at Kent State University. President for HacKSU, Kent State's premier computer science club. President of Kent State Combat Robotics.",
-    email: "austinsternberg45@gmail.com",
     resume: "https://resume.asternberg.xyz",
     blog: "https://blog.yoyojesus.xyz",
     speach: "https://speach.asternberg.xyz",
   },
   hackerHero: {
-    specialty: "CTF Competitor & Security Enthusiast",
     summary:
       "I take systems apart to see how they break, then put them back together stronger. Web apps, networks, and whatever the next challenge throws at me.",
     wins: [
@@ -1021,11 +1017,6 @@ export const SITE_CONTENT: SiteContent = {
         name: "ChatGPT",
         icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/chatgpt.svg",
         href: "https://chatgpt.com/",
-      },
-      {
-        name: "Claude",
-        icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/claude-ai.svg",
-        href: "https://claude.ai/",
       },
       // Social
       {

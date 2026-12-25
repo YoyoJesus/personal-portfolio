@@ -15,7 +15,6 @@
 
   const current = $derived(hacker.on ? hackerWorkspace : workspace);
   const hasImage = $derived(!!current.image?.trim());
-  // Pinned gear lives in the photo popovers; anything else is listed below it.
 
   let activeIndex = $state<number | null>(null);
   // Which of the active item's pins is hovered/focused; only that one shows the popover.

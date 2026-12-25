@@ -1,7 +1,6 @@
 export interface SiteConfig extends HeaderProps {
   title: string;
   description: string;
-  lang: string;
   author: string;
   socialLinks: { text: string; href: string }[];
   socialImage: string;
@@ -60,9 +59,7 @@ export interface FavoriteGame {
 
 export interface HeroProps {
   name: string;
-  specialty: string;
   summary: string;
-  email: string;
   resume: string;
   blog: string;
   speach: string;
@@ -70,7 +67,6 @@ export interface HeroProps {
 
 /** Hero copy shown while hacker mode is on. */
 export interface HackerHeroProps {
-  specialty: string;
   summary: string;
   wins: { place: string; event: string }[];
 }
@@ -132,7 +128,8 @@ export interface CollaboratorProps {
 }
 
 export interface LanguageProps {
-  icon: string; // Icon name from devicon or simple-icons (e.g., 'devicon:python', 'simple-icons:react')
+  /** Devicon class or image URL. */
+  icon: string;
   name: string;
   languageLink?: string;
 }

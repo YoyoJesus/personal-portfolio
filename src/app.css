@@ -49,17 +49,6 @@
   --tracking-tightest: -2px;
   --tracking-tighter: -1px;
   --tracking-tight: -0.25px;
-
-  --animate-slide-in: slide-in 600ms ease both;
-
-  @keyframes slide-in {
-    10% {
-      transform: translateY(-100%);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -70,12 +59,6 @@ html {
 
 html::-webkit-scrollbar {
 	display: none;
-}
-
-/* Hide scrollbar for IE, Edge and Firefox */
-.scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
 }
 
 /* Hacker mode uses phosphor green on blue-black. */
@@ -161,9 +144,7 @@ html.hacker .glitch::after {
   --color-ink: var(--color-black);
   --color-fg: var(--color-white);
   --color-dim: var(--color-neutral);
-  --color-ember: var(--color-accent);
   --color-volt-soft: #8bd0c3;
-  --color-line-strong: var(--color-edge-strong);
   --font-display: var(--font-serif);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --rgb-volt: 116 124 146;
@@ -180,7 +161,6 @@ a { text-underline-offset: 0.2em; }
 .content-column > section { border-bottom: 1px solid var(--color-edge); }
 .shell { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
 .display { font-family: var(--font-display); letter-spacing: -0.04em; line-height: 0.88; }
-.eyebrow { font-size: 0.8rem; font-weight: 500; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 999px; padding: 1rem 1.5rem; font-size: 0.9rem; font-weight: 500; line-height: 1.2; cursor: pointer; transition: background-color 200ms, color 200ms, border-color 200ms; }
 .btn-primary { background: var(--color-primary); color: var(--color-black); }
 .btn-primary:hover { background: var(--color-volt-soft); color: var(--color-black); }

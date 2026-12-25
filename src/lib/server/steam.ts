@@ -9,6 +9,14 @@ export interface Game {
   link: string;
 }
 
+interface OwnedGame {
+  appid: number;
+  name: string;
+  playtime_forever: number;
+  playtime_2weeks?: number;
+  rtime_last_played?: number;
+}
+
 export interface Gaming {
   games: Game[];
   missingKey: boolean;
@@ -32,7 +40,7 @@ export async function getTopGames(steamId: string, limit = 5): Promise<Gaming> {
       `${API}?key=${key}&steamid=${steamId}&include_appinfo=1&include_played_free_games=1&format=json`,
       { signal: AbortSignal.timeout(5000) },
     );
-    const owned: any[] = (await res.json()).response?.games ?? [];
+    const owned: OwnedGame[] = (await res.json()).response?.games ?? [];
     const top = owned.sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, limit);
     const games = await Promise.all(
       top.map(async (g) => ({
