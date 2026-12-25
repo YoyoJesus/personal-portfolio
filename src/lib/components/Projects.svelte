@@ -1,6 +1,6 @@
 <script lang="ts">
   import LinkIcon from "#lib/icons/LinkIcon.svelte";
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import Section from "./Section.svelte";
   import ToolIcon from "./ToolIcon.svelte";
   import type { LanguageProps, ProjectProps } from "#lib/types.ts";
@@ -20,6 +20,9 @@
   let carousel: HTMLDivElement | undefined = $state();
   let activeIndex = $state(0);
   let carouselHeight = $state(0);
+  // The endless scroll needs a copy of the list on each side; larger screens never show the carousel, so they skip them.
+  let looped = $state(false);
+  const firstCard = $derived(looped ? projects.length : 0);
   let scrollTimer: ReturnType<typeof setTimeout> | undefined;
   const gap = 16;
 
@@ -29,14 +32,14 @@
   }
 
   function updateCarouselHeight() {
-    const card = carousel?.querySelectorAll<HTMLElement>(".project-card")[projects.length + activeIndex];
+    const card = carousel?.querySelectorAll<HTMLElement>(".project-card")[firstCard + activeIndex];
     carouselHeight = card?.offsetHeight ?? 0;
   }
 
   function centerCarousel() {
     if (!carousel || !projects.length || !carousel.clientWidth) return;
     const step = cardStep();
-    if (step) carousel.scrollLeft = (projects.length + activeIndex) * step;
+    if (step) carousel.scrollLeft = (firstCard + activeIndex) * step;
     updateCarouselHeight();
   }
 
@@ -81,10 +84,19 @@
   const pad = (value: number) => String(value).padStart(2, "0");
 
   onMount(() => {
-    window.addEventListener("resize", centerCarousel);
-    centerCarousel();
+    if (!carousel) return;
+    // Card sizes change with the screen, the fonts and hacker mode.
+    const observer = new ResizeObserver(async () => {
+      if (!looped && carousel?.clientWidth) {
+        looped = true;
+        await tick();
+        carousel.querySelectorAll(".project-card").forEach((card) => observer.observe(card));
+      }
+      centerCarousel();
+    });
+    observer.observe(carousel);
     return () => {
-      window.removeEventListener("resize", centerCarousel);
+      observer.disconnect();
       if (scrollTimer) clearTimeout(scrollTimer);
     };
   });
@@ -225,11 +237,11 @@
         style:height={carouselHeight ? `${carouselHeight}px` : undefined}
       >
         <div class="carousel-track">
-          {#each [...projects, ...projects, ...projects] as project, repeatedIndex (repeatedIndex)}
+          {#each looped ? [...projects, ...projects, ...projects] : projects as project, repeatedIndex (repeatedIndex)}
             {@render projectCard(
               project,
               false,
-              repeatedIndex < projects.length || repeatedIndex >= projects.length * 2,
+              repeatedIndex < firstCard || repeatedIndex >= firstCard + projects.length,
             )}
           {/each}
         </div>
