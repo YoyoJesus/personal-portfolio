@@ -52,10 +52,11 @@
       .slice(0, 5),
   );
 
-  // Index of the film whose review popover is open; spoiler reviews stay blurred until revealed.
-  let openReview = $state<number | null>(null);
-  let revealed = $state<number | null>(null);
-  const toggleReview = (i: number) => (openReview = openReview === i ? null : i);
+  // Link of the film whose review popover is open; spoiler reviews stay blurred until revealed.
+  // Not an index: polling can insert a new film and shift the others.
+  let openReview = $state<string | null>(null);
+  let revealed = $state<string | null>(null);
+  const toggleReview = (link: string) => (openReview = openReview === link ? null : link);
 
   // Keep popovers on screen: the first column opens rightward, the last leftward, and the phone's middle column centers.
   const mobileSide = (i: number) => i === 0 || i % 2 === 1 ? "max-sm:left-0" : "max-sm:right-0";
@@ -118,9 +119,9 @@
                   <button
                     type="button"
                     aria-label={`Read my review of ${f.title}`}
-                    aria-expanded={openReview === i}
+                    aria-expanded={openReview === f.link}
                     aria-controls="review-{i}"
-                    onclick={() => toggleReview(i)}
+                    onclick={() => toggleReview(f.link)}
                     data-tip="Read my review"
                     class="review-pop tip rounded-sm text-accent transition-transform hover:scale-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:hidden"
                   >
@@ -137,18 +138,18 @@
               <button
                 type="button"
                 aria-label={`Read my review of ${f.title}`}
-                aria-expanded={openReview === i}
+                aria-expanded={openReview === f.link}
                 aria-controls="review-{i}"
-                onclick={() => toggleReview(i)}
+                onclick={() => toggleReview(f.link)}
                 class={[
                   "review-pop mt-2 flex w-full items-center justify-center gap-1.5 border py-1 text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent sm:hidden",
                   hacker.on ? "border-primary/60" : "rounded-md border-edge-strong bg-surface/60",
-                  openReview === i && "border-accent",
+                  openReview === f.link && "border-accent",
                 ]}
               >
                 <IconReview class="size-3.5" /> Review
               </button>
-              {#if openReview === i}
+              {#if openReview === f.link}
                 <div class="review-pop contents">
                   <div
                     id="review-{i}"
@@ -179,16 +180,16 @@
                       <div
                         class={[
                           "max-h-56 [scrollbar-width:none] space-y-2 overflow-y-auto [mask-image:linear-gradient(to_bottom,black_80%,transparent)] pb-6 text-xs leading-relaxed whitespace-pre-line text-soft [&::-webkit-scrollbar]:hidden",
-                          f.spoilers && revealed !== i && "pointer-events-none blur-sm select-none",
+                          f.spoilers && revealed !== f.link && "pointer-events-none blur-sm select-none",
                         ]}
-                        aria-hidden={f.spoilers && revealed !== i}
+                        aria-hidden={f.spoilers && revealed !== f.link}
                       >
                         {#each f.review as paragraph}<p>{paragraph}</p>{/each}
                       </div>
-                      {#if f.spoilers && revealed !== i}
+                      {#if f.spoilers && revealed !== f.link}
                         <button
                           type="button"
-                          onclick={() => (revealed = i)}
+                          onclick={() => (revealed = f.link)}
                           class="absolute inset-0 m-auto h-fit w-fit rounded-full border border-edge-strong bg-surface px-3 py-1.5 text-xs font-medium text-white transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
                         >
                           Contains spoilers. Show review

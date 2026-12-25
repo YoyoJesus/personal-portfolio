@@ -34,8 +34,8 @@
       const res = await fetch("/api/activity").catch(() => null);
       if (!res?.ok) return;
       const fresh = await res.json();
-      films = fresh.films;
-      // Keep what we have rather than blanking the section on a failed poll.
+      // Keep what we have rather than blanking a section on a failed poll.
+      if (fresh.films.length) films = fresh.films;
       if (!fresh.listening.failed) listening = fresh.listening;
     };
     refresh();
