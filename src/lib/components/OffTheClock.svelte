@@ -58,8 +58,6 @@
   let revealed = $state<string | null>(null);
   const toggleReview = (link: string) => (openReview = openReview === link ? null : link);
 
-  // Keep popovers on screen: the first column opens rightward, the last leftward, and the phone's middle column centers.
-  const mobileSide = (i: number) => i === 0 || i % 2 === 1 ? "max-sm:left-0" : "max-sm:right-0";
   // Decks without a commander lead with their first Showcase card. Fewer than four Showcase cards narrow the deck instead of leaving gaps.
   const deckLayout = (deck: CommanderDeck) => {
     const hasCommander = deck.commanders.length > 0;
@@ -67,7 +65,8 @@
     const rest = hasCommander ? deck.showcase : deck.showcase.slice(1);
     return { hasCommander, lead, rest, cols: 2 + Math.min(2, Math.ceil(rest.length / 2)) };
   };
-  const popoverSide = (i: number) => `${mobileSide(i)} ${i % 5 === 0 ? "sm:left-0" : "sm:right-0"}`;
+  // The first column opens rightward, the rest leftward. Phones pin the popover to the screen because the scrolling shelf would clip it.
+  const popoverSide = (i: number) => (i % 5 === 0 ? "sm:left-0" : "sm:right-0");
 </script>
 
 <!-- composedPath keeps the original ancestors, so clicks on buttons that remove themselves (like the spoiler reveal) still count as inside. -->
@@ -155,7 +154,7 @@
                     id="review-{i}"
                     transition:fade={{ duration: 120 }}
                     class={[
-                      "absolute top-full z-20 mt-2 w-72 max-w-[80vw] border p-4 text-left shadow-xl",
+                      "z-20 border p-4 text-left shadow-xl max-sm:fixed max-sm:inset-x-5 max-sm:bottom-16 sm:absolute sm:top-full sm:mt-2 sm:w-72",
                       popoverSide(i),
                       hacker.on
                         ? "border-primary bg-surface font-mono"
@@ -388,7 +387,7 @@
   .activity-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1.5rem; }
   .activity-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--color-white); font-family: var(--font-serif); font-size: clamp(1.7rem, 2.8vw, 2.25rem); line-height: 1.1; font-weight: 650; letter-spacing: -0.03em; }
   .activity-title span { color: var(--color-neutral); font-weight: 400; }
-  .film-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+  .film-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
   .film-entry { min-width: 0; }
   .film-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; height: 2.7em; overflow-wrap: anywhere; margin-top: 0.6rem; color: var(--color-white); font-family: var(--font-serif); font-size: 0.9rem; line-height: 1.35; }
   .film-year { color: var(--color-neutral); font-size: 0.7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -397,7 +396,7 @@
   .film-signals :global(svg) { width: 0.7rem; height: 0.7rem; }
   .top-four { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-edge); }
   .top-four-title { margin-bottom: 1rem; color: var(--color-neutral); font-size: 0.85rem; }
-  .top-four-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+  .top-four-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
   .tip { position: relative; }
   span.tip { display: inline-flex; }
   .tip::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; z-index: 30; translate: -50% 2px; padding: 0.3rem 0.5rem; border: 1px solid var(--color-edge-strong); border-radius: 0.375rem; background: var(--color-surface-raised); color: var(--color-white); font-size: 0.7rem; line-height: 1.2; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 120ms, translate 120ms; }
@@ -406,9 +405,8 @@
   .tip-start:hover::after, .tip-start:focus-visible::after { translate: 0 0; }
   :global(html.hacker) .tip::after { border-radius: 0; border-color: var(--color-primary); }
   .film-watched { color: var(--color-neutral); font-variant-numeric: tabular-nums; }
-  .favorite-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: 42%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 0.25rem; }
-  .favorite-shelf::-webkit-scrollbar { display: none; }
-  .favorite-shelf li { min-width: 0; scroll-snap-align: start; }
+  .favorite-shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding-top: 0.25rem; }
+  .favorite-shelf li { min-width: 0; }
   .favorite-rank { display: block; margin-bottom: 0.4rem; color: var(--color-accent); font-family: var(--font-serif); font-size: 1.5rem; font-weight: 650; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   :global(html.hacker) .favorite-rank { font-size: 1rem; }
   .favorite-name { margin-top: 0.6rem; color: var(--color-white); font-family: var(--font-serif); font-size: 0.9rem; line-height: 1.35; overflow-wrap: anywhere; }
@@ -433,7 +431,7 @@
   .mtg-card.commander { box-shadow: 0 0 0 2px var(--color-accent); }
   .media-label { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem; color: var(--color-accent); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
   .media-label::after { content: ""; flex: 1; height: 1px; background: var(--color-edge-strong); }
-  .album-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+  .album-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem 1rem; }
   .album-gallery li { min-width: 0; }
   .album-link { display: block; }
   .album-link img, .album-fallback { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 0.5rem; margin-bottom: 0.8rem; background: var(--color-surface); }
@@ -449,6 +447,14 @@
   .artist-line a:hover { color: var(--color-accent); }
   :global(#not-coding .group img) { transition: transform 400ms var(--ease-out-expo); }
   :global(#not-coding .group:hover img) { transform: translateY(-3px); }
-  @media (min-width: 640px) { .deck-cards { max-width: calc((34rem + 0.75rem) * var(--cols) / 4 - 0.75rem); } .film-shelf, .album-gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); } .top-four-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } .favorite-shelf { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+  @media (min-width: 640px) { .deck-cards { max-width: calc((34rem + 0.75rem) * var(--cols) / 4 - 0.75rem); } }
+  @media (max-width: 639.98px) {
+    /* The padding keeps hover rings from being clipped; the margin cancels it so shelves stay aligned. */
+    .film-shelf, .top-four-shelf, .favorite-shelf, .album-gallery, .artist-line ul { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; gap: 1rem; margin-inline: -0.25rem; padding: 0.25rem; overflow-x: auto; scroll-padding-inline: 0.25rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .film-shelf > li, .top-four-shelf > li, .favorite-shelf > li, .album-gallery > li, .artist-line li { min-width: 0; scroll-snap-align: start; }
+    .film-shelf::-webkit-scrollbar, .top-four-shelf::-webkit-scrollbar, .favorite-shelf::-webkit-scrollbar, .album-gallery::-webkit-scrollbar, .artist-line ul::-webkit-scrollbar { display: none; }
+    .artist-line { display: block; }
+    .artist-line ul { grid-auto-columns: max-content; margin-top: 0.75rem; }
+  }
   @media (min-width: 1100px) { .media-journal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-cards { max-width: none; } .deck.featured { grid-column: 1 / -1; } .featured .deck-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; } .featured .lead { grid-column: span 1; grid-row: span 1; } .games-journal { border-left: 1px solid var(--color-edge); padding-left: 2rem; } }
 </style>
