@@ -450,11 +450,9 @@
   @media (min-width: 640px) { .deck-cards { max-width: calc((34rem + 0.75rem) * var(--cols) / 4 - 0.75rem); } }
   @media (max-width: 639.98px) {
     /* The padding keeps hover rings from being clipped; the margin cancels it so shelves stay aligned. */
-    .film-shelf, .top-four-shelf, .favorite-shelf, .album-gallery, .artist-line ul { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; gap: 1rem; margin-inline: -0.25rem; padding: 0.25rem; overflow-x: auto; scroll-padding-inline: 0.25rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .film-shelf > li, .top-four-shelf > li, .favorite-shelf > li, .album-gallery > li, .artist-line li { min-width: 0; scroll-snap-align: start; }
-    .film-shelf::-webkit-scrollbar, .top-four-shelf::-webkit-scrollbar, .favorite-shelf::-webkit-scrollbar, .album-gallery::-webkit-scrollbar, .artist-line ul::-webkit-scrollbar { display: none; }
-    .artist-line { display: block; }
-    .artist-line ul { grid-auto-columns: max-content; margin-top: 0.75rem; }
+    .film-shelf, .top-four-shelf, .favorite-shelf, .album-gallery { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; gap: 1rem; margin-inline: -0.25rem; padding: 0.25rem; overflow-x: auto; scroll-padding-inline: 0.25rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .film-shelf > li, .top-four-shelf > li, .favorite-shelf > li, .album-gallery > li { min-width: 0; scroll-snap-align: start; }
+    .film-shelf::-webkit-scrollbar, .top-four-shelf::-webkit-scrollbar, .favorite-shelf::-webkit-scrollbar, .album-gallery::-webkit-scrollbar { display: none; }
   }
   @media (min-width: 1100px) { .media-journal { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-cards { max-width: none; } .deck.featured { grid-column: 1 / -1; } .featured .deck-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; } .featured .lead { grid-column: span 1; grid-row: span 1; } .games-journal { border-left: 1px solid var(--color-edge); padding-left: 2rem; } }
 </style>
