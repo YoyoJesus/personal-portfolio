@@ -1212,6 +1212,7 @@ export const SITE_CONTENT: SiteContent = {
   ],
   history: [
     {
+      id: "current-site",
       name: "The current site",
       period: "November 2026 - Present",
       summary:
@@ -1247,6 +1248,7 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "green-sveltekit",
       name: "Green, on SvelteKit",
       period: "September - November 2026",
       summary:
@@ -1277,6 +1279,7 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "green-astro",
       name: "Green, on Astro",
       period: "January - September 2026",
       summary:
@@ -1301,6 +1304,7 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "astro-template",
       name: "Starting from a template",
       period: "December 2025 - January 2026",
       summary:
@@ -1325,6 +1329,7 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "bootstrap-php",
       name: "Bootstrap and PHP",
       period: "March - November 2025",
       summary:
@@ -1350,6 +1355,7 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "class-port",
       name: "The class port",
       period: "February 2025",
       summary:
@@ -1358,6 +1364,7 @@ export const SITE_CONTENT: SiteContent = {
       details: [],
     },
     {
+      id: "first-site",
       name: "My first site",
       period: "2023",
       summary:

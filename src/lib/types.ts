@@ -40,6 +40,7 @@ export interface SiteContent {
 }
 
 export interface SiteVersion {
+  id: string;
   name: string;
   period: string;
   summary: string;
