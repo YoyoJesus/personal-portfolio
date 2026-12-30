@@ -172,10 +172,8 @@
     background: var(--color-surface);
   }
   .version-menu a {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    align-content: center;
     gap: 0.25rem 1rem;
     min-height: 2.75rem;
     padding: 0.5rem 0.625rem;
@@ -187,6 +185,15 @@
   }
   .index-period {
     color: var(--color-primary);
+  }
+  @media (min-width: 480px) {
+    .version-menu a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+    }
+    .index-period {
+      text-align: right;
+    }
   }
   .version {
     border-top: 1px solid var(--color-edge);
