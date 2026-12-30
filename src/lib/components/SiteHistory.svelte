@@ -1,6 +1,7 @@
 <script lang="ts">
   import Section from "./Section.svelte";
   import { tick } from "svelte";
+  import IconCaretDown from "~icons/ph/caret-down-bold";
   import IconClose from "~icons/ph/x-bold";
   import { hacker } from "#lib/hacker.svelte.ts";
   import type { SiteVersion } from "#lib/types.ts";
@@ -35,12 +36,30 @@
 </script>
 
 <Section text={hacker.on ? "$ git log" : "Site History"} href="history" level="h1">
+  <details class="version-menu">
+    <summary>
+      Jump to a version
+      <span class="version-caret" aria-hidden="true"><IconCaretDown /></span>
+    </summary>
+    <nav aria-label="Site versions">
+      <ul role="list">
+        {#each versions as { id, name, period } (id)}
+          <li>
+            <a href="#{id}">
+              <span>{name}</span>
+              <span class="index-period">{period}</span>
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </nav>
+  </details>
   <ol>
-    {#each versions as { name, period, summary, screenshots, details }, i}
+    {#each versions as { id, name, period, summary, screenshots, details }, i (id)}
       <li class="version">
         <div class="overview">
           <div class="intro">
-            <h2>{name}</h2>
+            <h2 id={id} tabindex="-1">{name}</h2>
             <p class="period">{period}</p>
             <p class="summary">{summary}</p>
           </div>
@@ -116,6 +135,59 @@
 </dialog>
 
 <style>
+  .version-menu {
+    max-width: 29rem;
+    margin-bottom: 1.5rem;
+    font-size: var(--text-xs);
+  }
+  .version-menu summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    list-style: none;
+    border: 1px solid var(--color-edge-strong);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .version-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .version-menu summary:hover {
+    border-color: var(--color-edge-hover);
+  }
+  .version-caret {
+    color: var(--color-primary);
+  }
+  .version-menu[open] .version-caret {
+    transform: rotate(180deg);
+  }
+  .version-menu nav {
+    margin-top: 0.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--color-edge);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+  }
+  .version-menu a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.25rem;
+  }
+  .version-menu a:hover,
+  .version-menu a:focus-visible {
+    background: var(--color-surface-raised);
+  }
+  .index-period {
+    color: var(--color-primary);
+  }
   .version {
     border-top: 1px solid var(--color-edge);
     padding-block: clamp(2.5rem, 6vw, 5rem);
@@ -124,7 +196,7 @@
     display: grid;
     gap: 2rem;
   }
-  h2 {
+  .intro h2 {
     font-family: var(--font-serif);
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 700;
